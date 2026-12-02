@@ -14,11 +14,7 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
 	ArrayList<ShooterBullet> sb = new ArrayList<ShooterBullet>();
 	ArrayList<Enemy> e = new ArrayList<Enemy>();
 
-	while (numEnemies > 0){
-		Enemy en = new Enemy(20, 20);
-		e.add(en);
-		numEnemies -=1;
-	}
+	
 
 
 
@@ -35,6 +31,12 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
                 
         addMouseListener (this);
 		addMouseMotionListener(this); 
+
+		while (numEnemies > 0){
+			Enemy en = new Enemy(20, 20);
+			e.add(en);
+			numEnemies -=1;
+		}
 
 		
 
