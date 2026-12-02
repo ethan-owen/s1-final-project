@@ -1,3 +1,36 @@
+import java.awt.Color;
+import java.awt.Graphics;
+
 public class Enemy {
-    
+    private int x;
+    private int y;
+
+    public Enemy(int x, int y){
+        this.x = x;
+        this.y = y;
+    }
+
+    public void moveLeft(){
+        x-=5;
+    }
+
+    public void moveRight(){
+        x+=5;
+    }
+
+    public void fall(){
+        y-=10;
+    }
+
+    public void draw(Graphics g){
+        g.setColor(Color.blue);
+        g.drawOval(this.x, this.y, 20, 20);
+    }
+
+    public boolean hitbox(int bX, int bY){
+        if((x<bX && bX<x+20)&&(y<bY && bY<y+20)){
+            return true;
+        }
+        return false;
+    }
 }
