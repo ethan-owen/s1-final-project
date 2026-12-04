@@ -3,12 +3,15 @@ import java.awt.*;
 import javax.swing.*;
 import java.awt.event.*;
 import java.util.ArrayList;
+import java.util.Random;
 
 public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionListener {
 
 	
     Shooter s = new Shooter(150, 200);
 	private int numEnemies = 7;
+	Random r = new Random();
+
 
 
 	ArrayList<ShooterBullet> sb = new ArrayList<ShooterBullet>();
@@ -49,6 +52,12 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
 
 	public void paintComponent(Graphics g){
 		// Graphics2D g2d = (Graphics2D) g;
+		// painting background
+		g.setColor(Color.black);
+		g.fillRect(0,0,300,300);
+		g.setColor(Color.green);
+		g.fillRect(0,170,300,130);
+
 		if (sb.size()>0){
 			if (e.size()>0){
 				int b1 = 0;
@@ -83,15 +92,16 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
 
 
 		}
-		g.setColor(Color.black);
+		g.setColor(Color.orange);
 		g.fillRect(s.getX(), s.getY(), characterWidth, 25);
 
 		if (e.size()>0){
 			int z = 0;
 			while (z<e.size()){
 				e.get(z).draw(g);
-				e.get(z).calculateMovement();
-				e.get(z).move();
+				if(r.nextInt(1000)==1){
+					e.get(z).fall();
+				}
 				z++;
 			}
 		}

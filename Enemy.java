@@ -31,7 +31,7 @@ public class Enemy {
     }
 
     public void fall(){
-        y-=10;
+        y+=10;
     }
 
     public void draw(Graphics g){
