@@ -8,7 +8,7 @@ public class SpaceInvadersMain {
         System.out.println("----------------------");
         System.out.println("Welcome to Space Invaders!");
         waitABeat(2000);
-        System.out.println("Left click on either side of the main character to move that direction");
+        System.out.println("A and D to move");
         waitABeat(2000);
         System.out.println("Right click to shoot at the enemies!");
         waitABeat(2000);

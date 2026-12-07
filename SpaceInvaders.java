@@ -109,7 +109,7 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
 			int z = 0;
 			while (z<e.size()){
 				e.get(z).draw(g);
-				if(r.nextInt(700)==1){
+				if(r.nextInt(350)==1){
 					e.get(z).fall();
 					if(e.get(z).getY()>=170){
 						System.out.println("Game Over! Your final score was " + score);
@@ -117,7 +117,7 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
 						
 					}
 				}
-				if(r.nextInt(700)==1){
+				if(r.nextInt(350)==1){
 					EnemyBullet b = new EnemyBullet(e.get(z).getX()+10,e.get(z).getY()+20);
 					eb.add(b);
 				}
