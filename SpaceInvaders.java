@@ -5,7 +5,7 @@ import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.Random;
 
-public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionListener {
+public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionListener, KeyListener {
 
 	
     Shooter s = new Shooter(150, 200);
@@ -16,6 +16,7 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
 
 	ArrayList<ShooterBullet> sb = new ArrayList<ShooterBullet>();
 	ArrayList<Enemy> e = new ArrayList<Enemy>();
+	ArrayList<EnemyBullet> eb = new ArrayList<>();
 
 	
 
@@ -26,15 +27,21 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
 	private int bulletWidth = 2;
 	private int xClick = -10;
 	private int score = 0;
+
+	
     
     public SpaceInvaders () {
         JFrame myFrame = new JFrame();      
         myFrame.setSize (300, 300);
         myFrame.add (this);
         myFrame.setVisible (true);
+
+		addKeyListener(this);
                 
         addMouseListener (this);
 		addMouseMotionListener(this); 
+
+		
 
 		int i3 = 0;
 		while (i3 < numEnemies){
@@ -74,6 +81,9 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
 					}
 					b1++;
 				}
+			} else {
+				System.out.println("Game Over! Your score was: " + score);
+				currentGame = 0;
 			}
 			
 			int i1 = 0;
@@ -99,14 +109,42 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
 			int z = 0;
 			while (z<e.size()){
 				e.get(z).draw(g);
-				if(r.nextInt(1000)==1){
+				if(r.nextInt(700)==1){
 					e.get(z).fall();
+					if(e.get(z).getY()>=170){
+						System.out.println("Game Over! Your final score was " + score);
+						currentGame = 0;
+						
+					}
 				}
+				if(r.nextInt(700)==1){
+					EnemyBullet b = new EnemyBullet(e.get(z).getX()+10,e.get(z).getY()+20);
+					eb.add(b);
+				}
+			
 				z++;
 			}
 		}
 		
-		
+		if(eb.size()>0){
+					int p = 0;
+					while(p<eb.size()){
+						g.setColor(Color.pink);
+						g.fillRect(eb.get(p).getX(), eb.get(p).getY(), 2,5);
+						eb.get(p).moveBullet();
+						if(s.hitbox(eb.get(p).getX(), eb.get(p).getY())){
+							System.out.println("Game Over! Your final score was: " + score);
+							currentGame = 0;
+						}
+
+						if(eb.get(p).getY()>300){
+							eb.remove(p);
+							score ++;
+						}
+
+						p++;
+					}
+				}
 	}
 
 	public void mouseDragged(MouseEvent event){
@@ -123,21 +161,27 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
 	
 	public void mouseReleased (MouseEvent event) {
 	}
+
+	public void keyPressed (KeyEvent event){
+		if (event.getKeyCode() == KeyEvent.VK_A){
+			s.moveLeft();
+		}
+		if (event.getKeyCode() == KeyEvent.VK_D){
+			s.moveRight();
+		}
+	}
+
+	public void keyReleased(KeyEvent event){
+
+	}
+
+	public void keyTyped(KeyEvent event){
+
+	}
 	
 	public void mousePressed (MouseEvent event) {
         
-		if (event.getButton() == MouseEvent.BUTTON1) {
-        	xClick = event.getX();
-			if (s.getX() > xClick){
-            	s.moveLeft();
-				//System.out.println("left");
-        	} else {
-            	s.moveRight();
-				//System.out.println("right");
-    		}
-		}
-
-
+		requestFocusInWindow();
 		if (event.getButton() == MouseEvent.BUTTON3){
 			//System.out.println("Fire!");
 			if (!(bulletPresent())){

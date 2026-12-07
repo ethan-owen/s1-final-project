@@ -23,4 +23,11 @@ public class Shooter {
     public int getY(){
         return y;
     }
+
+    public boolean hitbox(int bX, int bY){
+        if((x<=bX && bX<=x+16)&&(y<=bY && bY<=y+25)){
+            return true;
+        }
+        return false;
+    }
 }
