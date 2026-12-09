@@ -8,7 +8,7 @@ public class ShooterBullet {
     }
 
     public void moveBullet(){
-        y-=2;
+        y-=4;
     }
 
     public int getX(){

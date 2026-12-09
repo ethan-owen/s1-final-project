@@ -9,11 +9,11 @@ public class Shooter {
 
 
     public void moveLeft(){
-        x -= 10;
+        x -= 20;
     }
 
     public void moveRight(){
-        x +=10;
+        x +=20;
     } 
 
     public int getX(){
@@ -25,7 +25,7 @@ public class Shooter {
     }
 
     public boolean hitbox(int bX, int bY){
-        if((x<=bX && bX<=x+16)&&(y<=bY && bY<=y+25)){
+        if((x<=bX && bX<=x+32)&&(y<=bY && bY<=y+50)){
             return true;
         }
         return false;

@@ -3,24 +3,19 @@
 
 public class SpaceInvadersMain {
     SpaceInvaders s = new SpaceInvaders();
+    
 
     public SpaceInvadersMain(){
         System.out.println("----------------------");
-        System.out.println("Welcome to Space Invaders!");
-        waitABeat(2000);
-        System.out.println("A and D to move");
-        waitABeat(2000);
-        System.out.println("Right click to shoot at the enemies!");
-        waitABeat(2000);
-        System.out.println("When the enemies land on the ground, you lose!");
-        waitABeat(2000);
-        System.out.println("Ready to start?");
-        waitABeat(3000);
-        System.out.println("Go!");
-        while (s.gamePresent()){
-            s.repaint();
+        System.out.println("Welcome to Space Invaders! Right click to progress through the instructions.");
+        while (!s.gamePresent()){
             waitABeat(16);
+        } 
+        while (s.gamePresent()){
+                s.repaint();
+                waitABeat(16);
         }
+        System.exit(0);
     }
 
     

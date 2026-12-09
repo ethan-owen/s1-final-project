@@ -11,16 +11,16 @@ public class Enemy {
     }
 
     public void fall(){
-        y+=10;
+        y+=20;
     }
 
     public void draw(Graphics g){
         g.setColor(Color.blue);
-        g.fillOval(this.x, this.y, 20, 20);
+        g.fillOval(this.x, this.y, 40, 40);
     }
 
     public boolean hitbox(int bX, int bY){
-        if((x<=bX && bX<=x+20)&&(y<=bY && bY<=y+20)){
+        if((x<=bX && bX<=x+40)&&(y<=bY && bY<=y+40)){
             return true;
         }
         return false;

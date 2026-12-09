@@ -8,7 +8,7 @@ public class EnemyBullet {
     }
 
     public void moveBullet(){
-        y+=2;
+        y+=6;
     }
 
     public int getX(){
