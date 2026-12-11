@@ -10,7 +10,7 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
 	
     Shooter s = new Shooter(300, 400);
 	private int numEnemiesFirst = 7;
-	private int numEnemiesSecond = 7;
+	//private int numEnemiesSecond = 7;
 	Random r = new Random();
 
 
@@ -73,7 +73,7 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
 					int i2 = 0;
 					while(i2<e.size()){
 						//System.out.println(sb.get(b1).getX() + " : " +sb.get(b1).getY() + " -- " + e.get(i2).getX() + " : "  + e.get(i2).getY());
-						if(e.get(i2).hitbox(sb.get(b1).getX(), sb.get(b1).getY())){
+						if(e.get(i2).hitbox(sb.get(b1).getX()+2, sb.get(b1).getY())){
 							e.remove(i2);
 							score += 5;
 							//System.out.println("Hit!");
@@ -102,7 +102,7 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
 
 
 		}
-		g.setColor(Color.orange);
+		g.setColor(Color.magenta);
 		g.fillRect(s.getX(), s.getY(), characterWidth, 50);
 
 		if (e.size()>0){
@@ -111,7 +111,7 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
 				e.get(z).draw(g);
 				if(r.nextInt(300)==1){
 					e.get(z).fall();
-					if(e.get(z).getY()>=170){
+					if(e.get(z).getY()>=340){
 						System.out.println("Game Over! Your final score was " + score);
 						currentGame = 0;
 						
@@ -120,16 +120,16 @@ public class SpaceInvaders extends JPanel implements MouseListener, MouseMotionL
 				if(sb.size()>0){
 					if(r.nextInt(280)==1){
 						e.get(z).fall();
-						if(e.get(z).getY()>=170){
+						if(e.get(z).getY()>=340){
 							System.out.println("Game Over! Your final score was " + score);
 							currentGame = 0;	
 						}
 					}
 				}
 				if(e.size()==1){
-					if(r.nextInt(200)==1)	{
+					if(r.nextInt(50)==1)	{
 						e.get(z).fall();
-						if(e.get(z).getY()>=170){
+						if(e.get(z).getY()>=340){
 							System.out.println("Game Over! Your final score was " + score);
 							currentGame = 0;
 						

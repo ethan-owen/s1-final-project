@@ -15,6 +15,7 @@ public class SpaceInvadersMain {
                 s.repaint();
                 waitABeat(16);
         }
+        waitABeat(2000);
         System.exit(0);
     }
 
@@ -39,3 +40,5 @@ public class SpaceInvadersMain {
 
 
 }
+
+
